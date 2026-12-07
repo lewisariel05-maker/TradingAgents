@@ -127,6 +127,19 @@ and answers; it does not place trades.
 
 To report an issue or open a pull request, see [CONTRIBUTING.md](CONTRIBUTING.md); to report a security problem, [SECURITY.md](SECURITY.md).
 
+### Code map (Graphify)
+
+Claude Code sessions in this repo use a [Graphify](https://github.com/graphify-labs/graphify) code map instead of
+grepping (see `CLAUDE.md` and `.claude/`). The map lives in `graphify-out/`, which is git-ignored, so build it locally:
+
+```bash
+uv tool install graphifyy
+graphify extract . --code-only   # first build: local AST only, no API key
+graphify update .                # refresh after code changes
+```
+
+The hooks in `.claude/settings.json` do nothing if `graphify` is not installed.
+
 ## Citation
 
 ```bibtex
